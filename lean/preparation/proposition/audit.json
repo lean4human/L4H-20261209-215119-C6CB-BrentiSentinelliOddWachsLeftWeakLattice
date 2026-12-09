@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1 the carrier is {1,2,3}. At every requested degree it includes both interval endpoints.",
+      "clause": "carrier",
+      "conclusion": "The Lean permutations act on precisely the label set stated in the frozen manuscript.",
+      "definitions": "Paper pages 2 and 4 define [n] and its symmetric group. Label n uses the naturals in Set.Icc 1 n.",
+      "dependencies": "Label n is enumerated by its equivalence with Fin n, using the forward map i ↦ i+1.",
+      "hypotheses": "Each ambient input is a bijection of the entire one-based finite carrier, with a Wachs membership test on top.",
+      "nonvacuity": "The identity is a bijection and the original pairs already occupy adjacent positions.",
+      "quantifiers": "For every admissible degree, both permutations act on the entire label set of that degree.",
+      "scope_and_credit": "The unsigned type-A carrier follows the preliminaries used in Brenti and Sentinelli’s Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first pair is (1,2), the last is (2m−1,2m), and 2m+1 lies outside the tested labels.",
+      "clause": "wachs-adjacency",
+      "conclusion": "The absolute integer position difference is at most one exactly when the two positions are consecutive in either order.",
+      "definitions": "The star involution pairs 2a−1 with 2a, and the inverse images in the predicate are their positions.",
+      "dependencies": "The proof obligation uses the one-based carrier, inverse evaluation and the star definition on paper pages 4–5.",
+      "hypotheses": "The two values are distinct, and bijectivity makes their inverse images distinct as well.",
+      "nonvacuity": "The identity satisfies the distance test in both directions for every pair. A single pair can also be reversed.",
+      "quantifiers": "For each permutation the test runs over every pair with 1 ≤ a ≤ m. Lean tests both labels in each pair.",
+      "scope_and_credit": "The test matches the source’s inverse-image definition of unsigned Wachs permutations in odd degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1 the only pair is (1,2) and the unpaired label is 3, which may precede or follow the pair.",
+      "clause": "unpaired-largest-value",
+      "conclusion": "The maximum label has no partner and its position may vary subject to bijectivity and adjacency of the other pairs.",
+      "definitions": "The maximum is odd and has no successor in the carrier, so the final branch of star fixes it.",
+      "dependencies": "The star involution is stated on paper page 4 and its domain of application in the Wachs predicate is on page 5.",
+      "hypotheses": "The target restricts the degree to 2m+1, and every permutation still acts on the full carrier including this label.",
+      "nonvacuity": "The identity places the singleton last. Moving it before the paired blocks also gives a Wachs permutation.",
+      "quantifiers": "In every odd degree in the target, the adjacency predicate tests precisely the labels strictly below the maximum.",
+      "scope_and_credit": "The singleton belongs to the paper’s unsigned odd-degree definition used in Problem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal positions are excluded by strict comparison, and an inversion-free permutation has length zero.",
+      "clause": "inversion-length",
+      "conclusion": "The cardinality of the filtered set of pairs is exactly the source’s type-A length.",
+      "definitions": "Page 4 defines type-A Coxeter length by the inversion count. Lean writes w p.2 < w p.1 for w(i) > w(j).",
+      "dependencies": "Finset.univ enumerates the finite product of the label set, and the filter implements the source inequalities.",
+      "hypotheses": "Positions and their images carry the natural order on the same one-based label set.",
+      "nonvacuity": "The identity has no inversions, while reversing the pair (1,2) in the identity gives a Wachs permutation of length one.",
+      "quantifiers": "The count ranges over all position pairs in the finite carrier, subject to the two strict inequalities.",
+      "scope_and_credit": "This is the unsigned type-A length formula recalled by Brenti and Sentinelli on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If u = v, the left factor is the identity and length additivity holds with the first summand zero.",
+      "clause": "induced-left-weak-order",
+      "conclusion": "The Lean length formula has u as the lower operand and v as the upper operand in the induced left weak relation.",
+      "definitions": "With the right factor applied first, vu⁻¹ multiplies u on the left to give v. Left weak comparison requires this product to be length additive.",
+      "dependencies": "Page 32 distinguishes the weak orders. The type-A length and right-factor-first convention on page 4 give the left-factor test.",
+      "hypotheses": "The operands belong to one symmetric group. Passing to the Wachs subtype keeps the ambient comparison.",
+      "nonvacuity": "The identity is Wachs and is below every Wachs member, since the left factor is then the upper operand itself.",
+      "quantifiers": "Arbitrary same-degree permutations may be compared. The restriction compares the underlying permutations of any two Wachs members.",
+      "scope_and_credit": "Problem 1 specifies the induced left weak order. Its partial-order laws come from the ambient left weak order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case is m = 1 at degree three. The fixed upstream theorem also covers the degree-one case m = 0.",
+      "clause": "positive-odd-degree",
+      "conclusion": "Both bound obligations must hold at every positive m, with the same degree for both inputs and bounds.",
+      "definitions": "The paper defines P as the positive integers on page 2 and takes degree 2m+1 in Problem 1.",
+      "dependencies": "The positivity condition comes from the definition of P on page 2 and the original quantifier on page 37.",
+      "hypotheses": "Positivity is the sole numerical condition. The inputs are Wachs permutations of that same degree.",
+      "nonvacuity": "The numerical domain contains m = 1. The Wachs subtype contains the identity at every requested degree.",
+      "quantifiers": "Lean quantifies over all natural m with 0 < m, followed by arbitrary u and v in the resulting degree.",
+      "scope_and_credit": "The source authors report verification for m ≤ 4. The target retains the whole positive domain of their question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If u = v, the pair set reduces to a singleton and its member serves as both bounds.",
+      "clause": "internal-join-and-meet",
+      "conclusion": "Together the two existentials assert the pairwise join and meet property defining a lattice in this induced partial order.",
+      "definitions": "IsLUB means an upper bound below every upper bound. IsGLB means a lower bound above every lower bound.",
+      "dependencies": "The bounds use Mathlib’s IsLUB and IsGLB with the subtype relation. The upstream theorem states precisely these two existentials.",
+      "hypotheses": "The pair, the witnesses and all competing bounds use the same Wachs subtype and its induced left weak order.",
+      "nonvacuity": "The Wachs subtype contains the identity and its variant obtained by reversing (1,2) in each requested degree.",
+      "quantifiers": "For each positive m and each pair u,v, there is an existential for the least upper bound and another for the greatest lower bound.",
+      "scope_and_credit": "Brenti and Sentinelli pose the lattice question jointly for both bounds. The TrureTuring theorem answers it affirmatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a48b277e99de7eb35a9bb38de899b48e92fa388cb780d3c9bcf8730a2c7ff43e",
+  "repository": "lean4human/L4H-20261209-215119-C6CB-BrentiSentinelliOddWachsLeftWeakLattice",
+  "reviewer_operation": "site-review-LLwQ0eEupHt9Jt1uDabosb0FQucNEfCjvVBZ9l-XztU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 1 on page 37 and its source definitions on pages 2, 4, 5 and 32 are covered by the clauses for the carrier, paired inverse positions, unpaired maximum, Coxeter length, induced left weak comparison, positive range and both lattice bounds. The preprint’s small-degree verification is evidence for the problem. The quantified target covers all positive m.",
+  "source_digest": "891838c0cea2e74bdf3314628f334dbc34e6f39089b2bf433a59cba8fce8c761",
+  "target_id": "proposition"
+}
