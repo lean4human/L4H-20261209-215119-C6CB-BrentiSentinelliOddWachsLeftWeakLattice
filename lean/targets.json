@@ -24,6 +24,30 @@
           "value": "本题考察在数值必须成对相邻的约束下，任意两个排列是否仍能在左弱序中取到最小上界和最大下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The first requested degree is three. The largest value is unpaired, and the pair of inputs may have equal members.",
+        "correspondence": {
+          "conclusion": "Every pair has a least upper bound and a greatest lower bound with both witnesses and competing bounds in the Wachs subtype.",
+          "correspondence": "The star pairs precisely 2a−1 and 2a. Bijection makes their inverse images distinct, so distance at most one is adjacency. Length additivity uses the left factor vu⁻¹, and IsLUB and IsGLB give the two internal bounds.",
+          "definitions": "Pages 2, 4 and 5 define the one-based label set, the type-A length, the star involution and inverse-image adjacency. Page 32 distinguishes the two weak orders.",
+          "hypotheses": "The parameter m is a positive natural and the operands are arbitrary Wachs permutations of the resulting odd degree. The unpaired largest value remains in the carrier.",
+          "reviewer": "site-review-LLwQ0eEupHt9Jt1uDabosb0FQucNEfCjvVBZ9l-XztU",
+          "scope": "The proposition asserts the affirmative direction of the unsigned odd-degree problem in the whole positive range. The paper reports checks through m = 4, and the cited Lean theorem covers every natural m.",
+          "source_statement": "Problem 1 on printed and PDF page 37 of arXiv:2212.04932v1 asks whether the induced left weak order on Wachs permutations of degree 2m+1 is a lattice for every positive integer m."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite permutations and order bounds. The proof citation uses the fixed one-based theorem Paper.problem_one.",
+        "domains": "The positions and values belong to [2m+1]. The inputs, witnesses and all competing bounds belong to W(S_{2m+1}) with its induced left weak relation.",
+        "evidence": {
+          "audit_sha256": "67467bbfc4baca5c4e7d9c80f790cbad98859da3b276f1f120935269ca958af8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a48b277e99de7eb35a9bb38de899b48e92fa388cb780d3c9bcf8730a2c7ff43e"
+        },
+        "nonvacuity": "The numerical domain contains m = 1. The identity belongs to the Wachs subtype at every requested degree.",
+        "preparer": "site-publication-aa0985168795759c3bfd71e7c3a8e3723a57b5d8",
+        "reviewer": "site-review-LLwQ0eEupHt9Jt1uDabosb0FQucNEfCjvVBZ9l-XztU",
+        "source_sha256": "891838c0cea2e74bdf3314628f334dbc34e6f39089b2bf433a59cba8fce8c761",
+        "target_digest": "43404cc368f70c3a3a8d4fd1a2ad4236c0a1ae86194582779d94dbdb0857e5f1"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "aa0985168795759c3bfd71e7c3a8e3723a57b5d8",
         "sha256": "891838c0cea2e74bdf3314628f334dbc34e6f39089b2bf433a59cba8fce8c761"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43404cc368f70c3a3a8d4fd1a2ad4236c0a1ae86194582779d94dbdb0857e5f1"
     }
   }
