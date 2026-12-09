@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215119-C6CB-BrentiSentinelliOddWachsLeftWeakLattice",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, let $W(S_{2m+1})$ consist of the permutations of $[2m+1]=\\{1,\\ldots,2m+1\\}$ in which each pair of values $(2a-1,2a)$, for $1\\le a\\le m$, occupies consecutive positions in either order. Equip this set with the induced left weak order $\\le_L$ from $S_{2m+1}$.\n\nIs $(W(S_{2m+1}),\\le_L)$ a lattice for every $m\\ge 1$? In other words, do any two of its elements have both a least upper bound and a greatest lower bound within $W(S_{2m+1})$?",
+          "title": "Brenti–Sentinelli Problem 1 on the Left Weak Lattice of Odd Wachs Permutations",
+          "value": "The question asks whether the adjacent-pair constraint still allows every pair of permutations to have canonical upper and lower bounds in left weak order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，记 $W(S_{2m+1})$ 为 $[2m+1]=\\{1,\\ldots,2m+1\\}$ 上满足以下条件的排列集合。对每个 $1\\le a\\le m$，数值 $2a-1$ 与 $2a$ 在排列中占据相邻位置，先后顺序任意。给这个集合赋予由 $S_{2m+1}$ 诱导的左弱序 $\\le_L$。\n\n对每个 $m\\ge 1$，$(W(S_{2m+1}),\\le_L)$ 都是格吗？换言之，其中任意两个元素是否在 $W(S_{2m+1})$ 内既有最小上界又有最大下界？",
+          "title": "Brenti 与 Sentinelli 问题 1：奇数阶 Wachs 排列的左弱序是否成格",
+          "value": "本题考察在数值必须成对相邻的约束下，任意两个排列是否仍能在左弱序中取到最小上界和最大下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Brenti",
+          "Paolo Sentinelli"
+        ],
+        "locator": "arXiv:2212.04932v1, §6, Problem 1, p. 37. See §2, pp. 4–5 for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Brenti and Sentinelli pose Problem 1 and report checking it for $m\\le 4$. The cited TrureTuring declaration proves the existence of both bounds for every odd degree.",
+        "revision": "aa0985168795759c3bfd71e7c3a8e3723a57b5d8",
+        "sha256": "891838c0cea2e74bdf3314628f334dbc34e6f39089b2bf433a59cba8fce8c761"
+      },
+      "state": "preparing",
+      "target_digest": "43404cc368f70c3a3a8d4fd1a2ad4236c0a1ae86194582779d94dbdb0857e5f1"
+    }
+  }
 }
